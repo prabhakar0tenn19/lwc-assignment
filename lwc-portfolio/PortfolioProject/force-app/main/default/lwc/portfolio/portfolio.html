@@ -1,0 +1,86 @@
+<template>
+    <div class="page-shell">
+        <section class="hero panel">
+            <p class="eyebrow">Portfolio</p>
+            <h1>Prabhakar Lal</h1>
+            <p class="role">Java Backend Developer</p>
+            <p class="tagline">
+                Building reliable backend systems with Java, Spring Boot, REST APIs,
+                and MongoDB. Focused on clean architecture and production-ready services.
+            </p>
+        </section>
+
+        <section class="stats-grid">
+            <template for:each={stats} for:item="stat">
+                <article key={stat.label} class="stat-card">
+                    <p class="stat-value">{stat.value}</p>
+                    <p class="stat-label">{stat.label}</p>
+                    <p class="stat-note">{stat.note}</p>
+                </article>
+            </template>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel about-panel">
+                <h2>About Me</h2>
+                <p>
+                    I am a Computer Science undergraduate with a strong backend focus and a
+                    practical approach to software engineering. I enjoy turning requirements
+                    into scalable APIs with clear logic and robust validation.
+                </p>
+                <p>
+                    My recent work includes JWT-based security, MongoDB integrations,
+                    and service-layer design patterns that improve maintainability.
+                </p>
+            </article>
+
+            <article class="panel skills-panel">
+                <h2>Technical Skills</h2>
+                <div class="skills-wrap">
+                    <template for:each={skills} for:item="skill">
+                        <span key={skill} class="skill-pill">{skill}</span>
+                    </template>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <h2>Featured Projects</h2>
+                <p>Backend-first projects with clean APIs and practical features.</p>
+            </div>
+            <div class="project-grid">
+                <template for:each={projects} for:item="project">
+                    <article key={project.title} class="project-card">
+                        <h3>{project.title}</h3>
+                        <p class="project-stack">{project.stack}</p>
+                        <ul>
+                            <template for:each={project.highlights} for:item="point">
+                                <li key={point}>{point}</li>
+                            </template>
+                        </ul>
+                    </article>
+                </template>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Connect</h2>
+            <div class="contact-grid">
+                <template for:each={contacts} for:item="contact">
+                    <a
+                        key={contact.label}
+                        href={contact.href}
+                        class="contact-card"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span class="contact-label">{contact.label}</span>
+                        <span class="contact-value">{contact.value}</span>
+                    </a>
+                </template>
+            </div>
+        </section>
+    </div>
+
+</template>
